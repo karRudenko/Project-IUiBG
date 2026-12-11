@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+project(projekt29 CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+find_package(Threads REQUIRED)
+
+add_library(p29_backend STATIC src/editor.cpp)
+target_include_directories(p29_backend PUBLIC src)
+target_link_libraries(p29_backend PUBLIC Threads::Threads)
+
+add_executable(p29_cli src/cli.cpp)
+target_link_libraries(p29_cli p29_backend)
+
+enable_testing()
+add_executable(p29_tests tests/tests.cpp)
+target_link_libraries(p29_tests p29_backend)
+add_test(NAME backend COMMAND p29_tests)
